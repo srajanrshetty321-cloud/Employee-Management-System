@@ -1,0 +1,6 @@
+{
+  "name": "Employee Management System",
+  "description": "A comprehensive HR and workforce management dashboard with employee directory, department management, analytical reports, and activity logging.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
