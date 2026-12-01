@@ -1,35 +1,42 @@
-## 📸 Project Screenshots
+# Employee Management System
 
-### ➤ Dashboard 
-<img width="1917" height="892" alt="image 1" src="https://github.com/user-attachments/assets/27699807-bd38-4b84-a851-868a27c1976e" />
+A full-stack **Employee Management System** built with **React**, **TypeScript**, **Tailwind CSS**, **Chart.js**, **Node.js / Express**, and **SQLite**, featuring Indian Rupee (`INR / ₹`) formatting, `DD/MM/YYYY` dates, workforce analytics, and RESTful `/api/v1/employees` endpoints.
 
+## Screenshots
 
-### ➤ Employee directry
-<img width="1917" height="892" alt="image2" src="https://github.com/user-attachments/assets/a6f66c26-98c6-4d2f-8fba-c9e1d9c059de" />
+### 1. Dashboard Overview
+![Dashboard](screenshots/01-dashboard.png)
 
+### 2. Employee Directory & Quick Add Form
+![Employee Directory](screenshots/02-employees.png)
 
+### 3. Employee Details View
+![Employee Details](screenshots/03-employee-details.png)
 
-### ➤ Departments Management
-Manage departments, employee counts, department budgets, and payroll.
-<img width="1917" height="897" alt="image3" src="https://github.com/user-attachments/assets/c2375dab-64ad-4e28-b71a-c04ec56df129" />
+### 4. Department Management
+![Departments](screenshots/04-departments.png)
 
+### 5. Analytics & Reports
+![Reports](screenshots/05-reports.png)
 
-### ➤ Analytics & Reports
-Visualize department headcount, salary summaries, and workforce reports.
-<img width="1912" height="898" alt="image4" src="https://github.com/user-attachments/assets/824525a9-e9e9-4468-ace3-303f50081d09" />
+### 6. REST API & Database Settings
+![Settings](screenshots/06-settings.png)
 
+## Features
 
-### ➤ Activity Log
-Track employee onboarding, updates, and system activities.
-<img width="1917" height="897" alt="image5" src="https://github.com/user-attachments/assets/bacd1101-f44d-43cc-8ea2-bcdcfb780e25" />
+- **Dashboard:** Live KPI cards (Total Employees, Active Employees, Departments, Average Salary, New Hires This Month, Employees on Leave), department distribution chart, INR salary brackets, monthly hiring chart, recent additions, recent activity log, and quick search by Employee Number.
+- **Employee Management:**
+  - Quick Add Employee form (`EmpName`, non-future `DoJ`, `Gender` radio options `Male`/`Female`/`Other`, `Basic Salary` in `₹`, `Save Employee`, and `Reset`).
+  - Full HR profile modal, search, multi-filter panel, column sorting, pagination, CSV export, and View/Edit/Delete actions.
+- **Department Management:** Create, edit, view, and delete departments with headcount and payroll metrics.
+- **Reports:** Prefix (`?letter=`), Minimum Experience (`?years=`), Salary Threshold (`?minSalary=` above/below), Department Summary, Joining Date Range, and Active/Inactive Workforce reports.
+- **REST API (`/api/v1/employees`):** Full CRUD (`201 Created`, `200 OK`, `204 No Content`, `400 Bad Request`, `404 Not Found`) and report endpoints backed by SQLite.
 
+## Running Locally
 
-### ➤ System Settings
-View application information, database diagnostics, and stored record counts.
-<img width="1917" height="895" alt="image6" src="https://github.com/user-attachments/assets/5c5d5c8a-ae76-4100-8c4f-1ea674f5f836" />
+```bash
+npm install
+npm run dev
+```
 
-
-### ➤ Add New Employee
-Register employees using a structured employee form.
-<img width="1917" height="892" alt="image7" src="https://github.com/user-attachments/assets/c6f60902-8c1b-4e62-af07-5dc1661261c3" />
-
+The app runs on `http://localhost:3000`.

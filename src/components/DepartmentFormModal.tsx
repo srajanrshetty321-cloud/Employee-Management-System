@@ -79,14 +79,14 @@ export const DepartmentFormModal: React.FC<DepartmentFormModalProps> = ({
         aria-modal="true"
         aria-labelledby="dept-form-title"
       >
-        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-          <h2 id="dept-form-title" className="text-lg font-display font-semibold text-slate-900">
+        <div className="px-6 py-4 bg-[#34495e] text-white flex items-center justify-between">
+          <h2 id="dept-form-title" className="text-lg font-display font-semibold text-white">
             {mode === 'create' ? 'Add Department' : 'Edit Department'}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-600 p-1 rounded-lg"
+            className="text-slate-300 hover:text-white p-1 rounded-lg"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -111,7 +111,7 @@ export const DepartmentFormModal: React.FC<DepartmentFormModalProps> = ({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Product Design"
-                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
 
@@ -126,7 +126,7 @@ export const DepartmentFormModal: React.FC<DepartmentFormModalProps> = ({
                 value={code}
                 onChange={(e) => setCode(e.target.value.toUpperCase())}
                 placeholder="DES"
-                className="w-full px-3 py-2 text-sm font-mono uppercase bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 text-sm font-mono uppercase bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
           </div>
@@ -141,7 +141,7 @@ export const DepartmentFormModal: React.FC<DepartmentFormModalProps> = ({
                 value={managerName}
                 onChange={(e) => setManagerName(e.target.value)}
                 placeholder="e.g. Sarah Jenkins"
-                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
 
@@ -155,7 +155,7 @@ export const DepartmentFormModal: React.FC<DepartmentFormModalProps> = ({
                 step="50000"
                 value={budget}
                 onChange={(e) => setBudget(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 tabular-nums"
+                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 tabular-nums"
               />
             </div>
           </div>
@@ -169,7 +169,7 @@ export const DepartmentFormModal: React.FC<DepartmentFormModalProps> = ({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Core responsibilities and operational scope..."
-              className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
 
@@ -185,7 +185,7 @@ export const DepartmentFormModal: React.FC<DepartmentFormModalProps> = ({
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors disabled:opacity-60"
+              className="px-5 py-2 text-sm font-medium text-white bg-[#1d64d8] hover:bg-[#1752b3] rounded-lg transition-colors disabled:opacity-60"
             >
               {submitting ? 'Saving...' : mode === 'create' ? 'Create Department' : 'Save Changes'}
             </button>

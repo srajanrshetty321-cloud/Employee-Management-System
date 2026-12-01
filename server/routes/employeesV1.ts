@@ -359,4 +359,47 @@ router.delete('/:empNo', (req, res) => {
   }
 });
 
+// POST /api/v1/employees/batch-delete -> 200 OK
+router.post('/batch-delete', (req, res) => {
+  try {
+    const rawIds = Array.isArray((req.body as Record<string, unknown>)?.empNos)
+      ? ((req.body as Record<string, unknown>).empNos as unknown[])
+      : [];
+    const empNos = Array.from(
+      new Set(
+        rawIds
+          .map((id) => Number(id))
+          .filter((id) => Number.isInteger(id) && id > 0)
+      )
+    );
+
+    if (empNos.length === 0) {
+      return res.status(400).json({ error: 'Select at least one employee to delete.' });
+    }
+
+    const placeholders = empNos.map(() => '?').join(', ');
+    const targets = db
+      .prepare(`SELECT id, employee_code, full_name FROM employees WHERE id IN (${placeholders})`)
+      .all(...empNos) as Array<{ id: number; employee_code: string; full_name: string }>;
+
+    if (targets.length === 0) {
+      return res.status(404).json({ error: 'No matching employees found for deletion.' });
+    }
+
+    const deleteTx = db.transaction((ids: number[]) => {
+      db.prepare(`DELETE FROM employees WHERE id IN (${placeholders})`).run(...ids);
+    });
+    deleteTx(targets.map((t) => t.id));
+
+    for (const target of targets) {
+      logActivity('DELETE', 'Employee', target.employee_code, target.full_name, 'Batch deleted from Manage Employees');
+    }
+
+    return res.status(200).json({ deletedCount: targets.length, deletedIds: targets.map((t) => t.id) });
+  } catch (err) {
+    console.error('v1 batch delete error:', err);
+    return res.status(500).json({ error: 'Failed to delete selected employees' });
+  }
+});
+
 export default router;

@@ -133,7 +133,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       {
         label: 'Employees',
         data: departmentDistribution.map((d) => d.count),
-        backgroundColor: '#4f46e5',
+        backgroundColor: '#1d64d8',
         borderRadius: 6,
         barThickness: 28,
       },
@@ -159,12 +159,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       {
         label: 'New Hires',
         data: monthlyHiring.map((m) => m.count),
-        borderColor: '#4f46e5',
+        borderColor: '#1d64d8',
         backgroundColor: 'rgba(79, 70, 229, 0.1)',
         fill: true,
         tension: 0.3,
         pointRadius: 4,
-        pointBackgroundColor: '#4f46e5',
+        pointBackgroundColor: '#1d64d8',
       },
     ],
   };
@@ -179,7 +179,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           stats.probationEmployees,
           stats.inactiveEmployees,
         ],
-        backgroundColor: ['#16a34a', '#d97706', '#4f46e5', '#dc2626'],
+        backgroundColor: ['#16a34a', '#d97706', '#1d64d8', '#dc2626'],
         borderWidth: 0,
       },
     ],
@@ -219,7 +219,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             type="button"
             onClick={() => loadDashboard(true)}
             disabled={refreshing}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors whitespace-nowrap disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors whitespace-nowrap disabled:opacity-60"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
             <span>{refreshing ? 'Refreshing...' : 'Refresh Dashboard'}</span>
@@ -275,13 +275,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             value={lookupCode}
             onChange={(e) => setLookupCode(e.target.value)}
             placeholder="Enter employee number (e.g. EMP-1001 or 1001)"
-            className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
         <button
           type="submit"
           disabled={lookupLoading || !lookupCode.trim()}
-          className="px-4 py-2 text-xs font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors whitespace-nowrap disabled:opacity-50"
+          className="px-4 py-2 text-xs font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors whitespace-nowrap disabled:opacity-50"
         >
           {lookupLoading ? 'Searching...' : 'Search'}
         </button>
@@ -298,7 +298,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-medium text-slate-500">{item.label}</span>
-                <Icon className="w-4 h-4 text-indigo-600 shrink-0" />
+                <Icon className="w-4 h-4 text-blue-600 shrink-0" />
               </div>
               <div className="mt-3">
                 <div className="text-2xl font-display font-bold text-slate-900 tabular-nums">
@@ -324,7 +324,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('departments')}
-              className="text-xs font-medium text-indigo-600 hover:text-indigo-700 inline-flex items-center gap-1"
+              className="text-xs font-medium text-blue-600 hover:text-blue-700 inline-flex items-center gap-1"
             >
               <span>Details</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -346,7 +346,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('reports')}
-              className="text-xs font-medium text-indigo-600 hover:text-indigo-700 inline-flex items-center gap-1"
+              className="text-xs font-medium text-blue-600 hover:text-blue-700 inline-flex items-center gap-1"
             >
               <span>Salary Report</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -426,7 +426,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('employees')}
-              className="text-xs font-medium text-indigo-600 hover:text-indigo-700 inline-flex items-center gap-1"
+              className="text-xs font-medium text-blue-600 hover:text-blue-700 inline-flex items-center gap-1"
             >
               <span>View Directory</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -488,7 +488,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('activity')}
-              className="text-xs font-medium text-indigo-600 hover:text-indigo-700 inline-flex items-center gap-1"
+              className="text-xs font-medium text-blue-600 hover:text-blue-700 inline-flex items-center gap-1"
             >
               <span>All Logs</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -509,7 +509,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                           : log.action === 'DELETE'
                           ? 'text-rose-700'
                           : log.action === 'UPDATE'
-                          ? 'text-indigo-700'
+                          ? 'text-blue-700'
                           : 'text-slate-600'
                       }`}
                     >

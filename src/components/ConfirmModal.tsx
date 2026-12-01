@@ -36,7 +36,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
           <div className="flex items-start gap-3">
             <div
               className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${
-                destructive ? 'bg-rose-50 text-rose-600' : 'bg-indigo-50 text-indigo-600'
+                destructive ? 'bg-rose-50 text-[#d9534f]' : 'bg-blue-50 text-[#1d64d8]'
               }`}
             >
               <AlertTriangle className="w-5 h-5" />
@@ -73,7 +73,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
             onClick={onConfirm}
             disabled={loading}
             className={`px-4 py-2 text-sm font-medium text-white rounded-lg transition-colors whitespace-nowrap disabled:opacity-60 ${
-              destructive ? 'bg-rose-600 hover:bg-rose-700' : 'bg-indigo-600 hover:bg-indigo-700'
+              destructive ? 'bg-[#d9534f] hover:bg-[#c9302c]' : 'bg-[#1d64d8] hover:bg-[#1752b3]'
             }`}
           >
             {loading ? 'Processing...' : confirmLabel}

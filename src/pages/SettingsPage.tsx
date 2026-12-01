@@ -1,18 +1,20 @@
 import React, { useEffect, useState } from 'react';
-import { Database, Info, RotateCcw } from 'lucide-react';
+import { Activity, Database, Info, RotateCcw } from 'lucide-react';
 import { api } from '../services/api';
-import type { SettingsInfo } from '../types';
+import type { NavSection, SettingsInfo } from '../types';
 import { formatBytes } from '../utils/format';
 import { ConfirmModal } from '../components/ConfirmModal';
 
 interface SettingsPageProps {
   refreshTrigger: number;
+  onNavigate?: (section: NavSection) => void;
   onResetComplete: () => void;
   onToast: (type: 'success' | 'error', message: string) => void;
 }
 
 export const SettingsPage: React.FC<SettingsPageProps> = ({
   refreshTrigger,
+  onNavigate,
   onResetComplete,
   onToast,
 }) => {
@@ -73,9 +75,9 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Application Information */}
-          <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+          <div className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
             <div className="flex items-center gap-2.5">
-              <Info className="w-5 h-5 text-indigo-600" />
+              <Info className="w-5 h-5 text-[#1d64d8]" />
               <h2 className="text-base font-display font-semibold text-slate-900">
                 Application Information
               </h2>
@@ -102,9 +104,9 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
           </div>
 
           {/* Database Information */}
-          <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+          <div className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
             <div className="flex items-center gap-2.5">
-              <Database className="w-5 h-5 text-indigo-600" />
+              <Database className="w-5 h-5 text-[#1d64d8]" />
               <h2 className="text-base font-display font-semibold text-slate-900">
                 Database Information
               </h2>
@@ -138,10 +140,22 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
 
       {/* Record Counts */}
       {info && (
-        <div className="bg-white border border-slate-200 rounded-xl p-6">
-          <h2 className="text-base font-display font-semibold text-slate-900 mb-4">
-            Stored Record Counts
-          </h2>
+        <div className="bg-white border border-slate-200 rounded-lg p-6">
+          <div className="flex items-center justify-between gap-4 mb-4">
+            <h2 className="text-base font-display font-semibold text-slate-900">
+              Stored Record Counts
+            </h2>
+            {onNavigate && (
+              <button
+                type="button"
+                onClick={() => onNavigate('activity')}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#1d64d8] bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-md transition-colors"
+              >
+                <Activity className="w-3.5 h-3.5" />
+                <span>View Activity Log</span>
+              </button>
+            )}
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="p-4 rounded-lg bg-slate-50 border border-slate-200">
               <div className="text-xs text-slate-500">Employee Records</div>
@@ -166,24 +180,24 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
       )}
 
       {/* REST API Specification Reference (/api/v1/employees) */}
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200">
-          <h2 className="text-base font-display font-semibold text-slate-900">
+      <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+        <div className="bg-[#34495e] text-white px-6 py-3.5">
+          <h2 className="text-base font-display font-semibold text-white">
             REST API Specification Endpoints
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-slate-200 mt-0.5">
             Live endpoints aligned with the Employee Management System specification (/api/v1/employees)
           </p>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-slate-800 text-slate-100">
-                <th className="py-2.5 px-4 font-medium">Operation</th>
-                <th className="py-2.5 px-4 font-medium">Method</th>
-                <th className="py-2.5 px-4 font-medium">Endpoint</th>
-                <th className="py-2.5 px-4 font-medium">Input / Query</th>
-                <th className="py-2.5 px-4 font-medium text-right">Status</th>
+              <tr className="bg-slate-50 border-b border-slate-200 text-slate-700">
+                <th className="py-2.5 px-4 font-semibold">Operation</th>
+                <th className="py-2.5 px-4 font-semibold">Method</th>
+                <th className="py-2.5 px-4 font-semibold">Endpoint</th>
+                <th className="py-2.5 px-4 font-semibold">Input / Query</th>
+                <th className="py-2.5 px-4 font-semibold text-right">Status</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200">
@@ -199,7 +213,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
               ].map(([op, method, endpoint, input, status]) => (
                 <tr key={op} className="hover:bg-slate-50">
                   <td className="py-2.5 px-4 font-medium text-slate-900">{op}</td>
-                  <td className="py-2.5 px-4 font-mono text-indigo-700 font-semibold">{method}</td>
+                  <td className="py-2.5 px-4 font-mono text-[#1d64d8] font-semibold">{method}</td>
                   <td className="py-2.5 px-4 font-mono text-slate-700">{endpoint}</td>
                   <td className="py-2.5 px-4 text-slate-600">{input}</td>
                   <td className="py-2.5 px-4 text-right font-mono text-slate-900 tabular-nums">{status}</td>

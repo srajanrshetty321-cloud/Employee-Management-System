@@ -177,15 +177,15 @@ export const ReportsPage: React.FC<ReportsPageProps> = ({
   const letterCountMap = new Map(letterCounts.map((l) => [l.letter, l.count]));
 
   const renderEmployeeTable = (rows: Employee[]) => (
-    <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-      <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-        <h3 className="text-sm font-display font-semibold text-slate-900">
+    <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+      <div className="bg-[#34495e] text-white px-6 py-3.5 flex items-center justify-between">
+        <h3 className="text-sm font-display font-semibold text-white">
           Matching Employees ({rows.length})
         </h3>
         <button
           type="button"
           onClick={handleExportReport}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-800 bg-white rounded hover:bg-slate-100 transition-colors"
         >
           <Download className="w-3.5 h-3.5" />
           <span>Export CSV</span>
@@ -321,7 +321,7 @@ export const ReportsPage: React.FC<ReportsPageProps> = ({
                       {
                         label: 'Employees',
                         data: deptSummary.map((d) => d.total_employees),
-                        backgroundColor: '#4f46e5',
+                        backgroundColor: '#1d64d8',
                         borderRadius: 6,
                       },
                     ],
@@ -419,7 +419,7 @@ export const ReportsPage: React.FC<ReportsPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setReportTick((n) => n + 1)}
-                    className="px-3.5 py-1.5 text-xs font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors whitespace-nowrap"
+                    className="px-3.5 py-1.5 text-xs font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors whitespace-nowrap"
                   >
                     Generate Report
                   </button>
@@ -514,7 +514,7 @@ export const ReportsPage: React.FC<ReportsPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setReportTick((n) => n + 1)}
-                    className="px-3.5 py-1.5 text-xs font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors whitespace-nowrap"
+                    className="px-3.5 py-1.5 text-xs font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors whitespace-nowrap"
                   >
                     Generate Report
                   </button>
@@ -557,7 +557,7 @@ export const ReportsPage: React.FC<ReportsPageProps> = ({
                       {
                         label: 'Employees',
                         data: expGrouped.map((g) => g.count),
-                        backgroundColor: '#4f46e5',
+                        backgroundColor: '#1d64d8',
                         borderRadius: 6,
                       },
                     ],
@@ -613,13 +613,13 @@ export const ReportsPage: React.FC<ReportsPageProps> = ({
                     value={prefix}
                     onChange={(e) => setPrefix(e.target.value)}
                     placeholder="Enter starting letters"
-                    className="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
                 <button
                   type="button"
                   onClick={() => setReportTick((n) => n + 1)}
-                  className="px-3.5 py-2 text-xs font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors whitespace-nowrap"
+                  className="px-3.5 py-2 text-xs font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors whitespace-nowrap"
                 >
                   Generate Report
                 </button>
@@ -637,9 +637,9 @@ export const ReportsPage: React.FC<ReportsPageProps> = ({
                     onClick={() => setPrefix(letter)}
                     className={`w-9 h-9 rounded-lg text-xs font-medium border transition-colors flex flex-col items-center justify-center ${
                       isSelected
-                        ? 'bg-indigo-600 text-white border-indigo-600'
+                        ? 'bg-blue-600 text-white border-blue-600'
                         : count > 0
-                        ? 'bg-white text-slate-800 border-slate-200 hover:border-indigo-300'
+                        ? 'bg-white text-slate-800 border-slate-200 hover:border-blue-300'
                         : 'bg-slate-50 text-slate-400 border-slate-200'
                     }`}
                   >
@@ -763,7 +763,7 @@ export const ReportsPage: React.FC<ReportsPageProps> = ({
                             : s.status === 'On Leave'
                             ? '#d97706'
                             : s.status === 'Probation'
-                            ? '#4f46e5'
+                            ? '#1d64d8'
                             : '#dc2626'
                         ),
                         borderWidth: 0,

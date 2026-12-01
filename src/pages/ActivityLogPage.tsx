@@ -69,7 +69,7 @@ export const ActivityLogPage: React.FC<ActivityLogPageProps> = ({ refreshTrigger
               setPage(1);
             }}
             placeholder="Search by name, record ID, or description..."
-            className="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
 
@@ -110,11 +110,11 @@ export const ActivityLogPage: React.FC<ActivityLogPageProps> = ({ refreshTrigger
       </div>
 
       {/* Log Table */}
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+      <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-xs font-medium text-slate-500">
+              <tr className="bg-[#34495e] border-b border-slate-700 text-xs font-medium text-slate-100">
                 <th className="py-3 px-4 whitespace-nowrap">Timestamp</th>
                 <th className="py-3 px-4 whitespace-nowrap">Action</th>
                 <th className="py-3 px-4 whitespace-nowrap">Entity</th>
@@ -150,7 +150,7 @@ export const ActivityLogPage: React.FC<ActivityLogPageProps> = ({ refreshTrigger
                             : log.action === 'DELETE'
                             ? 'text-rose-700'
                             : log.action === 'UPDATE'
-                            ? 'text-indigo-700'
+                            ? 'text-blue-700'
                             : 'text-slate-600'
                         }`}
                       >

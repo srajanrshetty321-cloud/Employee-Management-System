@@ -27,7 +27,7 @@ export const StatusIndicator: React.FC<StatusIndicatorProps> = ({ status }) => {
 
   if (status === 'Probation') {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-700 whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1d64d8] whitespace-nowrap">
         <Clock className="w-3.5 h-3.5 shrink-0" />
         <span>Probation</span>
       </span>

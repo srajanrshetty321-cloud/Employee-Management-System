@@ -151,12 +151,12 @@ export const EmployeeFormModal: React.FC<EmployeeFormModalProps> = ({
         aria-modal="true"
         aria-labelledby="employee-form-title"
       >
-        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div className="bg-[#34495e] text-white px-6 py-4 flex items-center justify-between">
           <div>
-            <h2 id="employee-form-title" className="text-lg font-display font-semibold text-slate-900">
+            <h2 id="employee-form-title" className="text-lg font-display font-semibold text-white">
               {mode === 'create' ? 'Add New Employee' : 'Edit Employee Profile'}
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-200 mt-0.5">
               {mode === 'create'
                 ? 'Create a new workforce record with an auto-generated unique ID.'
                 : `Updating record for ${initialEmployee?.employee_code}`}
@@ -165,7 +165,7 @@ export const EmployeeFormModal: React.FC<EmployeeFormModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-600 p-1.5 rounded-lg"
+            className="text-slate-200 hover:text-white p-1.5 rounded-lg"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -202,7 +202,7 @@ export const EmployeeFormModal: React.FC<EmployeeFormModalProps> = ({
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="e.g. Priya Sharma"
-                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               />
             </div>
 
@@ -216,7 +216,7 @@ export const EmployeeFormModal: React.FC<EmployeeFormModalProps> = ({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@company.com"
-                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               />
             </div>
 
@@ -230,7 +230,7 @@ export const EmployeeFormModal: React.FC<EmployeeFormModalProps> = ({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+1 (415) 555-0199"
-                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               />
             </div>
 
@@ -241,7 +241,7 @@ export const EmployeeFormModal: React.FC<EmployeeFormModalProps> = ({
               <select
                 value={gender}
                 onChange={(e) => setGender(e.target.value as Gender)}
-                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               >
                 {GENDERS.map((g) => (
                   <option key={g} value={g}>
@@ -260,7 +260,7 @@ export const EmployeeFormModal: React.FC<EmployeeFormModalProps> = ({
                 required
                 value={dateOfBirth}
                 onChange={(e) => setDateOfBirth(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 tabular-nums"
+                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 tabular-nums"
               />
             </div>
 
@@ -272,7 +272,7 @@ export const EmployeeFormModal: React.FC<EmployeeFormModalProps> = ({
                 value={departmentId}
                 onChange={(e) => setDepartmentId(Number(e.target.value))}
                 required
-                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               >
                 {departments.map((dept) => (
                   <option key={dept.id} value={dept.id}>
@@ -292,7 +292,7 @@ export const EmployeeFormModal: React.FC<EmployeeFormModalProps> = ({
                 value={designation}
                 onChange={(e) => setDesignation(e.target.value)}
                 placeholder="e.g. Software Engineer"
-                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               />
             </div>
 
@@ -306,7 +306,7 @@ export const EmployeeFormModal: React.FC<EmployeeFormModalProps> = ({
                 max={new Date().toISOString().slice(0, 10)}
                 value={joiningDate}
                 onChange={(e) => setJoiningDate(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 tabular-nums"
+                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 tabular-nums"
               />
             </div>
 
@@ -321,7 +321,7 @@ export const EmployeeFormModal: React.FC<EmployeeFormModalProps> = ({
                 step="0.01"
                 value={salary}
                 onChange={(e) => setSalary(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 tabular-nums"
+                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 tabular-nums"
               />
             </div>
 
@@ -337,7 +337,7 @@ export const EmployeeFormModal: React.FC<EmployeeFormModalProps> = ({
                 step="0.5"
                 value={experience}
                 onChange={(e) => setExperience(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 tabular-nums"
+                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 tabular-nums"
               />
             </div>
 
@@ -348,7 +348,7 @@ export const EmployeeFormModal: React.FC<EmployeeFormModalProps> = ({
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value as EmployeeStatus)}
-                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               >
                 {STATUSES.map((s) => (
                   <option key={s} value={s}>
@@ -369,7 +369,7 @@ export const EmployeeFormModal: React.FC<EmployeeFormModalProps> = ({
               value={address}
               onChange={(e) => setAddress(e.target.value)}
               placeholder="Street address, city, state"
-              className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+              className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             />
           </div>
 
@@ -395,7 +395,7 @@ export const EmployeeFormModal: React.FC<EmployeeFormModalProps> = ({
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors disabled:opacity-60"
+              className="px-5 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors disabled:opacity-60"
             >
               {submitting
                 ? 'Saving...'

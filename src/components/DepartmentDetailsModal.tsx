@@ -32,21 +32,21 @@ export const DepartmentDetailsModal: React.FC<DepartmentDetailsModalProps> = ({
         aria-modal="true"
         aria-labelledby="dept-detail-title"
       >
-        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between shrink-0">
+        <div className="px-6 py-4 bg-[#34495e] text-white flex items-center justify-between shrink-0">
           <div>
-            <div className="flex items-center gap-2 text-xs text-slate-500">
-              <span className="font-mono font-medium text-indigo-700">{department.code}</span>
+            <div className="flex items-center gap-2 text-xs text-slate-300">
+              <span className="font-mono font-medium text-sky-300">{department.code}</span>
               <span aria-hidden="true">·</span>
               <span>Department Overview</span>
             </div>
-            <h2 id="dept-detail-title" className="text-lg font-display font-semibold text-slate-900 mt-0.5">
+            <h2 id="dept-detail-title" className="text-lg font-display font-semibold text-white mt-0.5">
               {department.name}
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-600 p-1.5 rounded-lg"
+            className="text-slate-300 hover:text-white p-1.5 rounded-lg"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />

@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api } from './services/api';
 import type { Department, Employee, EmployeeFormInput, NavSection } from './types';
-import { Sidebar } from './components/Sidebar';
 import { TopHeader } from './components/TopHeader';
 import { EmployeeFormModal } from './components/EmployeeFormModal';
 import { ConfirmModal } from './components/ConfirmModal';
@@ -15,8 +14,9 @@ import { ActivityLogPage } from './pages/ActivityLogPage';
 import { SettingsPage } from './pages/SettingsPage';
 
 export default function App() {
-  const [activeSection, setActiveSection] = useState<NavSection>('dashboard');
+  const [activeSection, setActiveSection] = useState<NavSection>('employees');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [globalSearch, setGlobalSearch] = useState('');
 
   const [departments, setDepartments] = useState<Department[]>([]);
   const [departmentsLoading, setDepartmentsLoading] = useState(true);
@@ -25,7 +25,6 @@ export default function App() {
 
   // Employee details selection
   const [selectedEmployeeId, setSelectedEmployeeId] = useState<number | null>(null);
-  const [selectedEmployeeName, setSelectedEmployeeName] = useState<string>('');
 
   // Employee Add/Edit modal
   const [empModalOpen, setEmpModalOpen] = useState(false);
@@ -79,6 +78,13 @@ export default function App() {
     setActiveSection(section);
   };
 
+  const handleGlobalSearchSubmit = (query: string) => {
+    setGlobalSearch(query);
+    if (query !== '' || activeSection !== 'employees') {
+      setActiveSection('employees');
+    }
+  };
+
   const handleOpenAddEmployee = () => {
     setEmpModalMode('create');
     setEditingEmployee(null);
@@ -93,12 +99,7 @@ export default function App() {
 
   const handleViewEmployee = (id: number) => {
     setSelectedEmployeeId(id);
-    setSelectedEmployeeName('');
     setActiveSection('employee-details');
-    api
-      .getEmployee(id)
-      .then((res) => setSelectedEmployeeName(res.employee.full_name))
-      .catch(() => {});
   };
 
   const handleSaveEmployee = async (data: EmployeeFormInput) => {
@@ -108,9 +109,6 @@ export default function App() {
     } else if (editingEmployee) {
       const res = await api.updateEmployee(editingEmployee.id, data);
       addToast('success', `Updated ${res.employee.full_name}.`);
-      if (selectedEmployeeId === editingEmployee.id) {
-        setSelectedEmployeeName(res.employee.full_name);
-      }
     }
     triggerRefresh();
   };
@@ -135,88 +133,85 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex bg-slate-50 text-slate-900">
-      <Sidebar
+    <div className="min-h-screen flex flex-col bg-[#eef2f6] text-slate-900">
+      <TopHeader
         activeSection={activeSection}
         onNavigate={handleNavigate}
         mobileOpen={mobileNavOpen}
-        onCloseMobile={() => setMobileNavOpen(false)}
+        onOpenMobileNav={() => setMobileNavOpen(true)}
+        onCloseMobileNav={() => setMobileNavOpen(false)}
+        globalSearch={globalSearch}
+        onGlobalSearchSubmit={handleGlobalSearchSubmit}
       />
 
-      <div className="flex-1 flex flex-col min-w-0">
-        <TopHeader
-          activeSection={activeSection}
-          selectedEmployeeName={selectedEmployeeName}
-          onOpenMobileNav={() => setMobileNavOpen(true)}
-          onAddEmployee={handleOpenAddEmployee}
-        />
+      <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto">
+        {activeSection === 'employees' && (
+          <EmployeesPage
+            departments={departments}
+            refreshTrigger={refreshTrigger}
+            externalSearch={globalSearch}
+            onExternalSearchSync={setGlobalSearch}
+            onRefresh={triggerRefresh}
+            onAddEmployee={handleOpenAddEmployee}
+            onEditEmployee={handleOpenEditEmployee}
+            onViewEmployee={handleViewEmployee}
+            onDeleteEmployee={(emp) => setDeletingEmployee(emp)}
+            onToast={addToast}
+          />
+        )}
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto">
-          {activeSection === 'dashboard' && (
-            <DashboardPage
-              refreshTrigger={refreshTrigger}
-              onNavigate={handleNavigate}
-              onViewEmployee={handleViewEmployee}
-              onAddEmployee={handleOpenAddEmployee}
-              onToast={addToast}
-            />
-          )}
+        {activeSection === 'dashboard' && (
+          <DashboardPage
+            refreshTrigger={refreshTrigger}
+            onNavigate={handleNavigate}
+            onViewEmployee={handleViewEmployee}
+            onAddEmployee={handleOpenAddEmployee}
+            onToast={addToast}
+          />
+        )}
 
-          {activeSection === 'employees' && (
-            <EmployeesPage
-              departments={departments}
-              refreshTrigger={refreshTrigger}
-              onRefresh={triggerRefresh}
-              onAddEmployee={handleOpenAddEmployee}
-              onEditEmployee={handleOpenEditEmployee}
-              onViewEmployee={handleViewEmployee}
-              onDeleteEmployee={(emp) => setDeletingEmployee(emp)}
-              onToast={addToast}
-            />
-          )}
+        {activeSection === 'employee-details' && selectedEmployeeId !== null && (
+          <EmployeeDetailsPage
+            employeeId={selectedEmployeeId}
+            refreshTrigger={refreshTrigger}
+            onBack={() => setActiveSection('employees')}
+            onEditEmployee={handleOpenEditEmployee}
+            onDeleteEmployee={(emp) => setDeletingEmployee(emp)}
+          />
+        )}
 
-          {activeSection === 'employee-details' && selectedEmployeeId !== null && (
-            <EmployeeDetailsPage
-              employeeId={selectedEmployeeId}
-              refreshTrigger={refreshTrigger}
-              onBack={() => setActiveSection('employees')}
-              onEditEmployee={handleOpenEditEmployee}
-              onDeleteEmployee={(emp) => setDeletingEmployee(emp)}
-            />
-          )}
+        {activeSection === 'departments' && (
+          <DepartmentsPage
+            departments={departments}
+            loading={departmentsLoading}
+            onRefresh={triggerRefresh}
+            onViewEmployee={handleViewEmployee}
+            onToast={addToast}
+          />
+        )}
 
-          {activeSection === 'departments' && (
-            <DepartmentsPage
-              departments={departments}
-              loading={departmentsLoading}
-              onRefresh={triggerRefresh}
-              onViewEmployee={handleViewEmployee}
-              onToast={addToast}
-            />
-          )}
+        {activeSection === 'reports' && (
+          <ReportsPage
+            departments={departments}
+            refreshTrigger={refreshTrigger}
+            onViewEmployee={handleViewEmployee}
+            onToast={addToast}
+          />
+        )}
 
-          {activeSection === 'reports' && (
-            <ReportsPage
-              departments={departments}
-              refreshTrigger={refreshTrigger}
-              onViewEmployee={handleViewEmployee}
-              onToast={addToast}
-            />
-          )}
+        {activeSection === 'activity' && (
+          <ActivityLogPage refreshTrigger={refreshTrigger} />
+        )}
 
-          {activeSection === 'activity' && (
-            <ActivityLogPage refreshTrigger={refreshTrigger} />
-          )}
-
-          {activeSection === 'settings' && (
-            <SettingsPage
-              refreshTrigger={refreshTrigger}
-              onResetComplete={triggerRefresh}
-              onToast={addToast}
-            />
-          )}
-        </main>
-      </div>
+        {activeSection === 'settings' && (
+          <SettingsPage
+            refreshTrigger={refreshTrigger}
+            onNavigate={handleNavigate}
+            onResetComplete={triggerRefresh}
+            onToast={addToast}
+          />
+        )}
+      </main>
 
       <EmployeeFormModal
         open={empModalOpen}

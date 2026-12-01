@@ -6,11 +6,11 @@ interface EmployeeAvatarProps {
 }
 
 const TONE_CLASSES = [
-  'bg-indigo-50 text-indigo-700 border-indigo-200',
-  'bg-slate-100 text-slate-800 border-slate-300',
-  'bg-blue-50 text-blue-800 border-blue-200',
+  'bg-blue-50 text-[#1d64d8] border-blue-200',
+  'bg-slate-100 text-[#2c3e50] border-slate-300',
+  'bg-sky-50 text-sky-800 border-sky-200',
   'bg-cyan-50 text-cyan-800 border-cyan-200',
-  'bg-violet-50 text-violet-700 border-violet-200',
+  'bg-emerald-50 text-emerald-800 border-emerald-200',
 ];
 
 function getInitials(name: string): string {

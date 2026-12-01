@@ -39,6 +39,11 @@ async function startServer(): Promise<void> {
       res.status(404).json({ error: 'API endpoint not found' });
     });
 
+    const publicPath = path.resolve(process.cwd(), 'public');
+    if (fs.existsSync(publicPath)) {
+      app.use(express.static(publicPath));
+    }
+
     const isProd = process.env.NODE_ENV === 'production';
     const distPath = path.resolve(process.cwd(), 'dist');
 

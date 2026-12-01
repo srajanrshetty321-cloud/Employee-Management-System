@@ -199,6 +199,12 @@ export const api = {
       method: 'DELETE',
     }),
 
+  batchDeleteEmployeesV1: (empNos: number[]) =>
+    request<{ deletedCount: number; deletedIds: number[] }>('/api/v1/employees/batch-delete', {
+      method: 'POST',
+      body: JSON.stringify({ empNos }),
+    }),
+
   getReportPrefixV1: (letter: string) =>
     request<EmployeeDTO[]>(`/api/v1/employees/reports/prefix${buildQuery({ letter })}`),
 

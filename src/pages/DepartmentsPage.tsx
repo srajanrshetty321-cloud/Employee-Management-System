@@ -105,7 +105,7 @@ export const DepartmentsPage: React.FC<DepartmentsPageProps> = ({
         <button
           type="button"
           onClick={handleOpenCreate}
-          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors whitespace-nowrap self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors whitespace-nowrap self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>Add Department</span>
@@ -149,7 +149,7 @@ export const DepartmentsPage: React.FC<DepartmentsPageProps> = ({
           <button
             type="button"
             onClick={handleOpenCreate}
-            className="mt-4 px-4 py-2 text-xs font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700"
+            className="mt-4 px-4 py-2 text-xs font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700"
           >
             Add Department
           </button>
@@ -164,7 +164,7 @@ export const DepartmentsPage: React.FC<DepartmentsPageProps> = ({
               <div>
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <div className="text-xs font-mono font-medium text-indigo-700">{dept.code}</div>
+                    <div className="text-xs font-mono font-medium text-blue-700">{dept.code}</div>
                     <h2 className="text-lg font-display font-semibold text-slate-900 mt-0.5">
                       {dept.name}
                     </h2>
@@ -211,7 +211,7 @@ export const DepartmentsPage: React.FC<DepartmentsPageProps> = ({
                 <button
                   type="button"
                   onClick={() => handleViewDetails(dept)}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-600 hover:text-indigo-700"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-600 hover:text-blue-700"
                 >
                   <Eye className="w-3.5 h-3.5" />
                   <span>View Details</span>

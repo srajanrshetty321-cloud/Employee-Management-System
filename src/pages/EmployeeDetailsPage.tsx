@@ -101,7 +101,7 @@ export const EmployeeDetailsPage: React.FC<EmployeeDetailsPageProps> = ({
           <button
             type="button"
             onClick={() => onEditEmployee(employee)}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors whitespace-nowrap"
           >
             <Edit2 className="w-4 h-4" />
             <span>Edit Employee</span>
@@ -124,7 +124,7 @@ export const EmployeeDetailsPage: React.FC<EmployeeDetailsPageProps> = ({
             <EmployeeAvatar name={employee.full_name} size="lg" />
             <div>
               <div className="flex flex-wrap items-center gap-2.5 text-xs text-slate-500">
-                <span className="font-mono font-medium text-indigo-700">{employee.employee_code}</span>
+                <span className="font-mono font-medium text-blue-700">{employee.employee_code}</span>
                 <span aria-hidden="true">·</span>
                 <span>{employee.department_name}</span>
                 <span aria-hidden="true">·</span>
