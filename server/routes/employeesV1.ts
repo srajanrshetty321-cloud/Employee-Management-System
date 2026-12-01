@@ -73,31 +73,45 @@ function generateNextEmployeeCode(): string {
   return `EMP-${maxNum + 1}`;
 }
 
+function isValidIsoCalendarDate(dateStr: string): boolean {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr);
+  if (!match) return false;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const d = new Date(Date.UTC(year, month - 1, day));
+  return d.getUTCFullYear() === year && d.getUTCMonth() === month - 1 && d.getUTCDate() === day;
+}
+
 function validateV1Payload(body: Record<string, unknown>):
   | { valid: true; data: { empName: string; doj: string; gender: string; bsalary: number } }
   | { valid: false; error: string } {
   const empName = typeof body.empName === 'string' ? body.empName.trim() : '';
   const doj = typeof body.doj === 'string' ? body.doj.trim() : '';
   const gender = typeof body.gender === 'string' ? body.gender.trim() : '';
-  const bsalary = Number(body.bsalary);
+  const rawBsalary = Number(body.bsalary);
 
-  if (!empName || empName.length < 2) {
+  if (!empName) {
     return { valid: false, error: 'Employee name (empName) is required and cannot be blank.' };
   }
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(doj)) {
+  if (empName.length > 100) {
+    return { valid: false, error: 'Employee name (empName) cannot exceed 100 characters.' };
+  }
+  if (!isValidIsoCalendarDate(doj)) {
     return { valid: false, error: 'Date of Joining (doj) must be a valid YYYY-MM-DD date.' };
   }
   const today = getTodayIso();
   if (doj > today) {
     return { valid: false, error: 'Date of Joining (doj) cannot be in the future.' };
   }
-  if (!['Male', 'Female', 'Other', 'Non-Binary', 'Prefer not to say'].includes(gender)) {
+  if (!['Male', 'Female', 'Other'].includes(gender)) {
     return { valid: false, error: 'Gender must be Male, Female, or Other.' };
   }
-  if (!Number.isFinite(bsalary) || bsalary <= 0) {
-    return { valid: false, error: 'Basic Salary (bsalary) must be greater than 0.' };
+  if (!Number.isFinite(rawBsalary) || rawBsalary <= 0 || rawBsalary > 99999999.99) {
+    return { valid: false, error: 'Basic Salary (bsalary) must be greater than 0 and up to 99,999,999.99.' };
   }
 
+  const bsalary = Math.round(rawBsalary * 100) / 100;
   return { valid: true, data: { empName, doj, gender, bsalary } };
 }
 
@@ -130,15 +144,16 @@ router.get('/reports/prefix', (req, res) => {
     if (!letter) {
       return res.status(400).json({ error: 'Query parameter "letter" is required.' });
     }
+    const escaped = letter.replace(/[\\%_]/g, '\\$&');
     const rows = db
       .prepare(
         `SELECT e.*, d.name AS department_name
          FROM employees e
          LEFT JOIN departments d ON e.department_id = d.id
-         WHERE LOWER(e.full_name) LIKE LOWER(?)
+         WHERE LOWER(e.full_name) LIKE LOWER(?) ESCAPE '\\'
          ORDER BY e.full_name ASC`
       )
-      .all(`${letter}%`) as DbEmployeeRow[];
+      .all(`${escaped}%`) as DbEmployeeRow[];
 
     return res.status(200).json(rows.map(toEmployeeDTO));
   } catch (err) {
@@ -148,10 +163,10 @@ router.get('/reports/prefix', (req, res) => {
 });
 
 // Report 2: Experience (/api/v1/employees/reports/experience?years=)
-// Computes cutoffDate = LocalDate.now().minusYears(years) and returns employees with DoJ <= cutoffDate
+// Computes cutoffDate = LocalDate.now().minusYears(years) and returns employees with DoJ < cutoffDate (findByDojBefore)
 router.get('/reports/experience', (req, res) => {
   try {
-    const yearsParam = req.query.years !== undefined ? Number(req.query.years) : NaN;
+    const yearsParam = req.query.years !== undefined && req.query.years !== '' ? Number(req.query.years) : NaN;
     if (!Number.isFinite(yearsParam) || yearsParam < 0) {
       return res.status(400).json({ error: 'Query parameter "years" must be a non-negative number.' });
     }
@@ -169,10 +184,10 @@ router.get('/reports/experience', (req, res) => {
         `SELECT e.*, d.name AS department_name
          FROM employees e
          LEFT JOIN departments d ON e.department_id = d.id
-         WHERE e.joining_date <= ? OR e.experience >= ?
+         WHERE ${yearsParam === 0 ? 'e.joining_date <= ?' : 'e.joining_date < ?'}
          ORDER BY e.joining_date ASC`
       )
-      .all(cutoffIso, yearsParam) as DbEmployeeRow[];
+      .all(cutoffIso) as DbEmployeeRow[];
 
     return res.status(200).json(rows.map(toEmployeeDTO));
   } catch (err) {

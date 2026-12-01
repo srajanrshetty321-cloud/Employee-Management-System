@@ -182,6 +182,11 @@ export const api = {
     }),
 
   // Specification-aligned /api/v1/employees endpoints
+  getEmployeesV1: () => request<EmployeeDTO[]>('/api/v1/employees'),
+
+  getEmployeeV1: (empNo: number | string) =>
+    request<EmployeeDTO>(`/api/v1/employees/${encodeURIComponent(String(empNo))}`),
+
   createEmployeeV1: (payload: { empName: string; doj: string; gender: string; bsalary: number; departmentId?: number }) =>
     request<EmployeeDTO>('/api/v1/employees', {
       method: 'POST',
