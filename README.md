@@ -1,261 +1,457 @@
+
 # Employee Management System
 
-A full-stack **Employee Management System** built with **React 19**, **TypeScript**, **Tailwind CSS**, **Node.js / Express**, and **SQLite (`better-sqlite3`)**. The application provides a clean, multi-tab management interface with Indian Rupee (`INR / ₹`, `en-IN`) currency formatting, `DD/MM/YYYY` (`en-GB`) date formatting, strict server-side validation, workforce availability tracking (`Active` vs. `Offline` members), and a complete RESTful API under `/api/v1/employees`.
+A full-stack **Employee Management System** built using **React 19, TypeScript, Tailwind CSS, Node.js, Express, and SQLite**.
+
+This application provides an easy-to-use interface for managing employee records, tracking workforce availability, searching employee details, and generating employee reports.
 
 ---
 
-## Table of Contents
+## 🚀 Live Demo
 
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [Features](#features)
-  - [1. Dashboard](#1-dashboard)
-  - [2. Add Employee](#2-add-employee)
-  - [3. View Employees & Edit Employee Details](#3-view-employees--edit-employee-details)
-  - [4. Search Employee](#4-search-employee)
-  - [5. Employee Reports](#5-employee-reports)
-- [Database Schema & Sample Data](#database-schema--sample-data)
-- [Validation Rules](#validation-rules)
-- [REST API Reference](#rest-api-reference)
-  - [Primary `/api/v1/employees` Endpoints](#primary-apiv1employees-endpoints)
-  - [Supporting Backend Endpoints](#supporting-backend-endpoints)
-- [Getting Started](#getting-started)
-  - [Prerequisites](#prerequisites)
-  - [Installation & Running Locally](#installation--running-locally)
-  - [Available NPM Scripts](#available-npm-scripts)
-  - [Environment Variables](#environment-variables)
+**Live Application:** [Employee Management System](https://YOUR-RAILWAY-DOMAIN)
+
+**Deployment Platform:** Railway
+
+**Source Code:** [GitHub Repository](YOUR-GITHUB-REPOSITORY-URL)
 
 ---
 
-## Tech Stack
-
-| Layer | Technologies |
-| --- | --- |
-| **Frontend** | React 19, TypeScript, Vite 8, Tailwind CSS v4, Lucide React |
-| **Backend** | Node.js, Express 4, `tsx` |
-| **Database** | SQLite via `better-sqlite3` (`WAL` journal mode, foreign keys enabled) |
-| **Formatting** | Native `Intl.NumberFormat('en-IN')` for `₹` currency and `en-GB` (`DD/MM/YYYY`) dates |
-
----
-
-## Project Structure
-
-```text
-.
-├── server.ts                      # Express server entry point + Vite dev middleware / static prod serving
-├── package.json                   # Project dependencies and npm scripts
-├── tsconfig.json                  # TypeScript configuration
-├── vite.config.ts                 # Vite bundler configuration
-├── index.html                     # HTML entry point & web fonts
-├── .env.example                   # Environment variable template
-├── data/
-│   └── ems.db                     # Auto-created SQLite database file (WAL mode)
-├── server/
-│   ├── db/
-│   │   ├── config.ts              # SQLite connection, WAL mode, and foreign key pragmas
-│   │   └── init.ts                # Table creation, seed data (6 depts, 24 employees), activity logger
-│   └── routes/
-│       ├── employeesV1.ts         # Spec-aligned CRUD, status patch, batch delete, & report endpoints
-│       ├── employees.ts           # Extended employee query, filter, sort, & pagination routes
-│       ├── dashboard.ts           # Aggregated dashboard analytics route
-│       ├── departments.ts         # Department CRUD routes
-│       ├── reports.ts             # Extended reporting routes
-│       ├── activity.ts            # Audit / activity log routes
-│       └── settings.ts            # System health, DB metadata, and sample data reset routes
-└── src/
-    ├── main.tsx                   # React root mount
-    ├── App.tsx                    # Multi-tab UI (Dashboard, Add, View, Edit, Search, Reports)
-    ├── index.css                  # Tailwind CSS setup and base styles
-    ├── types/
-    │   └── index.ts               # TypeScript DTOs and domain interfaces
-    ├── services/
-    │   └── api.ts                 # Typed fetch wrapper for backend API endpoints
-    ├── utils/
-    │   └── format.ts              # INR currency, DD/MM/YYYY date, byte size, and CSV export helpers
-    └── components/
-        ├── ConfirmModal.tsx       # Delete confirmation dialog
-        └── ToastContainer.tsx     # Success & error toast notifications
-```
-
----
-
-## Features
-
-The application separates each workflow into its own dedicated view via the top navigation bar (`Dashboard`, `Add Employee`, `View Employees`, `Search Employee`, `Reports`):
+## 📸 Application Screenshots
 
 ### 1. Dashboard
-- **Action Bar:** Quick buttons for **Refresh Dashboard**, **+ Add Employee**, and **View All**.
-- **KPI Summary Cards:**
-  - **Total Employees:** Total headcount along with Male / Female / Other split.
-  - **Active Members:** Count and percentage of currently active employees (`status === 'Active'`).
-  - **Offline Members:** Count and percentage of away/offline employees, broken down into `Inactive`, `On Leave`, and `Probation`.
-  - **Average Basic Salary:** Mean compensation in `₹` with **Total Payroll** subtext.
-- **Member Availability & Quick Highlights Panels:**
-  - **Active Members List:** Scrollable directory of active employees showing employee number, designation, salary, and a one-click **Set Offline** button.
-  - **Offline Members List:** Scrollable directory of offline employees (`Inactive`, `On Leave`, `Probation`) with color-coded status dots and a one-click **Set Active** button.
-  - **Quick Highlights:** Summary metrics for **Total Payroll**, **Highest Salary** (with employee name), **Lowest Salary** (with employee name), **Avg. Experience** (in years), and **Joined This Year**, plus direct links to the **Salary Report** and **Experience Report**.
-- **Recent Employees Table:** Displays the 5 most recently added records with live status indicators, `Date of Joining`, `Gender`, `Basic Salary`, and quick **Edit** / **Delete** actions.
+
+Displays total employees and workforce statistics.
+
+![Dashboard](screenshots/dashboard.webp)
+<img width="1916" height="1012" alt="image" src="https://github.com/user-attachments/assets/52dc8932-0678-4a51-bade-2fd87943857c" />
+
 
 ### 2. Add Employee
-- Captures **Employee Name**, **Date of Joining** (calendar picker capped at today's date), **Gender** (`Male`, `Female`, `Other`), and **Basic Salary** (`DECIMAL(10,2)`).
-- Performs client- and server-side validation with inline `role="alert"` feedback and **Reset** button.
 
-### 3. View Employees & Edit Employee Details
-- **View Employees:** Full tabular directory (`Employee No`, `Employee Name`, `Date of Joining`, `Gender`, `Basic Salary`, `Actions`) with **Refresh Employees**, yellow **Edit**, and red **Delete** buttons.
-- **Delete Confirmation Modal:** Prevents accidental deletions before issuing `DELETE /api/v1/employees/:empNo`.
-- **Edit Employee Details:** Dedicated edit view opened from any **Edit** button, displaying read-only **Employee Number** and editable fields for **Employee Name**, **Date of Joining**, **Gender**, **Basic Salary**, and **Member Status** (`Active`, `Inactive`, `On Leave`, `Probation`).
+Allows users to add new employee records.
+
+![Add Employee](screenshots/add-employee.webp)
+<img width="1917" height="897" alt="add employee" src="https://github.com/user-attachments/assets/f4ad285b-3bac-45d6-a3b1-1f7d3a5c2ee5" />
+
+
+### 3. View Employees
+
+Displays employee records with edit and delete options.
+
+![View Employees](screenshots/view-employees.webp)
+<img width="1917" height="895" alt="viewemployee" src="https://github.com/user-attachments/assets/710a1a23-32f2-41c7-89e8-35f25c3bae3f" />
+
 
 ### 4. Search Employee
-- Instant lookup by **Employee Number** (`empNo`, e.g., `1`, or employee code such as `EMP-1001`) via `GET /api/v1/employees/:empNo`.
-- Renders the matching employee record in a table with **Edit** and **Delete** actions, or an inline error message (`404 Not Found`) if no match exists.
+
+Allows users to search employees using their employee number.
+
+![Search Employee](screenshots/search-employee.webp)
+<img width="1911" height="896" alt="search" src="https://github.com/user-attachments/assets/23ce460c-e2d5-46eb-a2e0-2a0cecd8d6e3" />
+
 
 ### 5. Employee Reports
-Three report generators under the **Reports** tab:
-1. **Name Prefix:** Case-insensitive starting-letter search (`GET /api/v1/employees/reports/prefix?letter=...`), safely escaping SQL wildcard characters (`%`, `_`, `\`).
-2. **Experience:** Filters employees whose joining date falls before `today - years` (`GET /api/v1/employees/reports/experience?years=...`).
-3. **Salary:** Filters employees earning at least the specified minimum basic salary, ordered descending (`GET /api/v1/employees/reports/salary?minSalary=...`).
+
+Generates reports based on employee name prefix, experience, and salary.
+
+![Employee Reports](screenshots/reports.webp)
+<img width="1917" height="896" alt="report" src="https://github.com/user-attachments/assets/f6983de9-871d-4863-801a-9d9f1254d254" />
+
 
 ---
 
-## Database Schema & Sample Data
+## 📑 Table of Contents
 
-On startup, `server.ts` invokes `initializeDatabase()` (`server/db/init.ts`), creating `data/ems.db` with `WAL` journal mode and `foreign_keys = ON`.
-
-### Tables
-- **`departments`**: `id`, `name` (unique), `code` (unique), `manager_name`, `description`, `budget`, `created_at`, `updated_at`.
-- **`employees`**: `id` (`empNo`), `employee_code` (unique, e.g., `EMP-1001`), `full_name`, `email` (unique), `phone`, `gender`, `date_of_birth`, `department_id` (FK → `departments.id`), `designation`, `joining_date`, `salary`, `experience`, `status` (`Active` | `Inactive` | `On Leave` | `Probation`), `address`, `created_at`, `updated_at`.
-- **`activity_logs`**: `id`, `action` (`CREATE` | `UPDATE` | `DELETE` | `SYSTEM`), `entity_type`, `entity_id`, `entity_name`, `details`, `created_at`.
-
-When empty, the database automatically seeds **6 departments** (`Human Resources`, `Information Technology`, `Finance`, `Marketing`, `Sales`, `Operations`), **24 sample employees** across `Active`, `On Leave`, `Probation`, and `Inactive` statuses, and initial audit log entries.
-
----
-
-## Validation Rules
-
-Both the frontend forms and `/api/v1/employees` backend endpoints enforce the following rules (returning `400 Bad Request` with a descriptive JSON `{ "error": "..." }` message on failure):
-
-| Field | Rule |
-| --- | --- |
-| `empName` | Required, non-blank after trimming, maximum `100` characters (`@NotBlank`) |
-| `doj` | Valid calendar date in `YYYY-MM-DD` format, must be today or in the past (`@PastOrPresent`) |
-| `gender` | Must be one of `Male`, `Female`, or `Other` |
-| `bsalary` | Finite number strictly greater than `0` and up to `99,999,999.99` (rounded to 2 decimal places) |
-| `status` | Optional on `POST`/`PUT` (defaults to `Active` on create); must be `Active`, `Inactive`, `On Leave`, or `Probation` when provided |
+- About the Project
+- Live Demo
+- Application Screenshots
+- Tech Stack
+- Project Structure
+- Features
+- Database Schema
+- Validation Rules
+- REST API Reference
+- Installation and Setup
+- Environment Variables
+- Deployment
+- Future Enhancements
+- Conclusion
 
 ---
 
-## REST API Reference
+## 📌 About the Project
 
-### Primary `/api/v1/employees` Endpoints
+The Employee Management System is designed to simplify employee record management.
 
-| Method | Endpoint | Description | Success Status | Error Statuses |
-| --- | --- | --- | --- | --- |
-| `GET` | `/api/v1/employees` | List all employees ordered by `empNo` | `200 OK` | `500` |
-| `GET` | `/api/v1/employees/:empNo` | Find employee by numeric `empNo` or `EMP-XXXX` code | `200 OK` | `404`, `500` |
-| `POST` | `/api/v1/employees` | Create a new employee record | `201 Created` | `400`, `500` |
-| `PUT` | `/api/v1/employees/:empNo` | Update an existing employee record (and optional `status`) | `200 OK` | `400`, `404`, `500` |
-| `PATCH` | `/api/v1/employees/:empNo/status` | Update member status (`Active`, `Inactive`, `On Leave`, `Probation`) | `200 OK` | `400`, `404`, `500` |
-| `DELETE` | `/api/v1/employees/:empNo` | Delete an employee record | `204 No Content` | `404`, `500` |
-| `POST` | `/api/v1/employees/batch-delete` | Delete multiple employees (`{ "empNos": [1, 2] }`) | `200 OK` | `400`, `404`, `500` |
-| `GET` | `/api/v1/employees/reports/prefix?letter=A` | Employees whose name starts with `letter` | `200 OK` | `400`, `500` |
-| `GET` | `/api/v1/employees/reports/experience?years=5` | Employees who joined more than `years` ago | `200 OK` | `400`, `500` |
-| `GET` | `/api/v1/employees/reports/salary?minSalary=500000` | Employees with `bsalary >= minSalary` (descending) | `200 OK` | `400`, `500` |
+It provides a centralized application where users can:
 
-#### Example `POST /api/v1/employees` Request & Response
+- Add new employees.
+- View all employee records.
+- Update employee information.
+- Delete employee records.
+- Search employees by employee number.
+- Generate employee reports.
+- View dashboard statistics.
+- Track employee availability.
 
-```bash
-curl -X POST http://localhost:3000/api/v1/employees \
-  -H "Content-Type: application/json" \
-  -d '{
-    "empName": "Riya Sen",
-    "doj": "2024-06-15",
-    "gender": "Female",
-    "bsalary": 750000
-  }'
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React 19, TypeScript |
+| Styling | Tailwind CSS v4 |
+| Build Tool | Vite 8 |
+| Backend | Node.js, Express 4 |
+| Database | SQLite |
+| Database Library | better-sqlite3 |
+| Icons | Lucide React |
+| API | REST API |
+
+---
+
+## 📂 Project Structure
+
+```text
+Employee-Management-System/
+│
+├── server.ts
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+├── index.html
+├── .env.example
+│
+├── data/
+│   └── ems.db
+│
+├── server/
+│   ├── db/
+│   │   ├── config.ts
+│   │   └── init.ts
+│   │
+│   └── routes/
+│       ├── employeesV1.ts
+│       ├── employees.ts
+│       ├── dashboard.ts
+│       ├── departments.ts
+│       ├── reports.ts
+│       ├── activity.ts
+│       └── settings.ts
+│
+├── src/
+│   ├── main.tsx
+│   ├── App.tsx
+│   ├── index.css
+│   │
+│   ├── types/
+│   │   └── index.ts
+│   │
+│   ├── services/
+│   │   └── api.ts
+│   │
+│   ├── utils/
+│   │   └── format.ts
+│   │
+│   └── components/
+│       ├── ConfirmModal.tsx
+│       └── ToastContainer.tsx
+│
+└── screenshots/
+    ├── dashboard.webp
+    ├── add-employee.webp
+    ├── view-employees.webp
+    ├── search-employee.webp
+    └── reports.webp
 ```
 
-Response (`201 Created`):
+---
 
-```json
-{
-  "empNo": 25,
-  "employeeCode": "EMP-1025",
-  "empName": "Riya Sen",
-  "doj": "2024-06-15",
-  "gender": "Female",
-  "bsalary": 750000,
-  "email": "riya.sen.emp-1025@company.com",
-  "phone": "+91 98000 00000",
-  "departmentId": 1,
-  "departmentName": "Human Resources",
-  "designation": "Staff Member",
-  "experience": 2.5,
-  "status": "Active"
-}
-```
+## ✨ Features
 
-#### Example `PATCH /api/v1/employees/:empNo/status` Request
+### 1. Dashboard
 
-```bash
-curl -X PATCH http://localhost:3000/api/v1/employees/1/status \
-  -H "Content-Type: application/json" \
-  -d '{ "status": "Inactive" }'
-```
+- Displays total employee count.
+- Shows employee gender statistics.
+- Displays active and offline employee counts.
+- Shows average basic salary and total payroll.
+- Displays highest and lowest salaries.
+- Shows average employee experience.
+- Displays recently added employees.
+- Provides quick access to employee management.
 
-### Supporting Backend Endpoints
+### 2. Add Employee
 
-- `GET /api/health` — Returns `{ "status": "ok", "timestamp": "..." }`.
-- `GET /api/dashboard` — Aggregated counts, salary brackets, hiring metrics, and recent activity.
-- `GET|POST|PUT|DELETE /api/employees` — Paginated, filterable, sortable employee list and CSV export endpoints.
-- `GET|POST|PUT|DELETE /api/departments` — Department management endpoints.
-- `GET /api/reports/{department,salary,experience,prefix,joining,status}` — Extended analytical report endpoints.
-- `GET /api/activity` — Paginated audit log entries.
-- `GET /api/settings` & `POST /api/settings/reset` — Inspect database metadata or reset SQLite back to the 24 default sample employees and 6 departments.
+- Add new employee records.
+- Enter employee name.
+- Select date of joining.
+- Select gender.
+- Enter basic salary.
+- Validate employee information.
+- Reset the form when required.
+
+### 3. View Employees
+
+- Display all employee records.
+- View employee number and name.
+- View date of joining.
+- View gender and basic salary.
+- Edit employee information.
+- Delete employee records.
+- Confirm before deleting records.
+
+### 4. Search Employee
+
+- Search employees using employee number.
+- Retrieve employee information.
+- Display matching employee records.
+- Provide edit and delete options.
+- Show an error when an employee is not found.
+
+### 5. Employee Reports
+
+The application provides three report generators.
+
+**Name Prefix Report**
+- Search employees using the starting letters of their names.
+- Supports case-insensitive searches.
+
+**Experience Report**
+- Filter employees based on years of experience.
+
+**Salary Report**
+- Filter employees based on minimum basic salary.
+- Display salary records in descending order.
 
 ---
 
-## Getting Started
+## 🗄️ Database Schema
+
+The application uses SQLite through the `better-sqlite3` library.
+
+### Database Tables
+
+**1. Employees**
+
+Stores employee information:
+
+- Employee number
+- Employee code
+- Employee name
+- Email
+- Phone
+- Gender
+- Date of birth
+- Department
+- Designation
+- Joining date
+- Salary
+- Experience
+- Employee status
+
+**2. Departments**
+
+Stores department information:
+
+- Department ID
+- Department name
+- Department code
+- Manager name
+- Description
+- Budget
+
+**3. Activity Logs**
+
+Stores application activity:
+
+- Create employee
+- Update employee
+- Delete employee
+- System activity
+
+### Sample Data
+
+The application initializes:
+
+- 6 departments
+- 24 sample employees
+- Initial activity log entries
+
+---
+
+## ✅ Validation Rules
+
+| Field | Validation |
+|---|---|
+| Employee Name | Required, maximum 100 characters |
+| Date of Joining | Valid date, today or earlier |
+| Gender | Male, Female, or Other |
+| Basic Salary | Must be greater than zero |
+| Employee Status | Active, Inactive, On Leave, or Probation |
+
+---
+
+## 🔗 REST API Reference
+
+### Employee Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/v1/employees` | Get all employees |
+| GET | `/api/v1/employees/:empNo` | Get employee by number |
+| POST | `/api/v1/employees` | Add a new employee |
+| PUT | `/api/v1/employees/:empNo` | Update employee |
+| PATCH | `/api/v1/employees/:empNo/status` | Update employee status |
+| DELETE | `/api/v1/employees/:empNo` | Delete employee |
+| POST | `/api/v1/employees/batch-delete` | Delete multiple employees |
+
+### Report Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/v1/employees/reports/prefix?letter=A` | Search by name prefix |
+| GET | `/api/v1/employees/reports/experience?years=5` | Search by experience |
+| GET | `/api/v1/employees/reports/salary?minSalary=500000` | Search by minimum salary |
+
+### Supporting Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/health` | Check application health |
+| GET | `/api/dashboard` | Get dashboard statistics |
+| GET | `/api/employees` | Employee management |
+| GET | `/api/departments` | Department management |
+| GET | `/api/activity` | View activity logs |
+| GET | `/api/settings` | View application settings |
+
+---
+
+## 💻 Installation and Setup
 
 ### Prerequisites
-- **Node.js** `v20+` (tested on `v22.x`)
-- **npm**
 
-### Installation & Running Locally
+- Node.js version 20 or above
+- npm
+- Git
+- Visual Studio Code (recommended)
 
-1. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+### Step 1: Clone the Repository
 
-2. **Start the development server (Express API + Vite SPA on port `3000`):**
-   ```bash
-   npm run dev
-   ```
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
 
-3. **Open in browser:**
-   Navigate to `http://localhost:3000`.
+### Step 2: Open the Project
 
-4. **Production build & start:**
-   ```bash
-   npm run build
-   NODE_ENV=production npm start
-   ```
+```bash
+cd Employee-Management-System
+```
 
-### Available NPM Scripts
+### Step 3: Install Dependencies
 
-| Script | Command | Purpose |
-| --- | --- | --- |
-| `npm run dev` | `tsx server.ts` | Runs Express API + Vite dev middleware on port `3000` |
-| `npm run build` | `vite build` | Builds the production frontend bundle into `dist/` |
-| `npm start` | `node server.ts` | Serves the production Express backend and static `dist/` bundle |
-| `npm run lint` | `tsc --noEmit` | Runs strict TypeScript type-checking across the codebase |
-| `npm run preview` | `vite preview` | Previews the built `dist/` bundle |
-| `npm run clean` | `rm -rf dist server.js` | Removes build artifacts |
+```bash
+npm install
+```
 
-### Environment Variables
+### Step 4: Start the Development Server
 
-See `.env.example` for reference:
-- `PORT` *(optional)*: HTTP port for the Express server (defaults to `3000`).
-- `NODE_ENV` *(optional)*: Set to `production` when serving the compiled `dist/` bundle via `npm start`.
-- `APP_URL` *(optional)*: Public URL when deployed.
-- `GEMINI_API_KEY` *(optional)*: Runtime API key placeholder if extended with Gemini features.
+```bash
+npm run dev
+```
+
+### Step 5: Open the Application
+
+```text
+http://localhost:3000
+```
+
+---
+
+## 📦 Available NPM Scripts
+
+| Command | Description |
+|---|---|
+| `npm install` | Install dependencies |
+| `npm run dev` | Start development server |
+| `npm run build` | Build production frontend |
+| `npm start` | Start production server |
+| `npm run lint` | Check TypeScript |
+| `npm run preview` | Preview production frontend |
+| `npm run clean` | Remove build artifacts |
+
+---
+
+## ⚙️ Environment Variables
+
+| Variable | Description |
+|---|---|
+| `PORT` | Application server port |
+| `NODE_ENV` | Application environment |
+| `APP_URL` | Public application URL |
+| `GEMINI_API_KEY` | Optional Gemini API key |
+
+Refer to `.env.example` for the environment variable template.
+
+Never upload private API keys or passwords to GitHub.
+
+---
+
+## 🚂 Deployment on Railway
+
+The application can be deployed using Railway.
+
+### Deployment Steps
+
+1. Push the project to GitHub.
+2. Sign in to Railway.
+3. Create a new Railway project.
+4. Select Deploy from GitHub Repo.
+5. Choose the Employee Management System repository.
+6. Configure the required environment variables.
+7. Deploy the application.
+8. Generate a public domain from Railway Networking settings.
+9. Add the generated URL to the Live Demo section above.
+
+**Database Note:** This project uses SQLite. Configure persistent storage for the SQLite database in Railway so employee records are retained across redeployments.
+
+---
+
+## 🔮 Future Enhancements
+
+- User authentication and login.
+- Role-based access control.
+- Employee profile management.
+- Attendance management.
+- Leave management.
+- Payroll management.
+- PDF report generation.
+- Email notifications.
+- Advanced analytics.
+
+---
+
+## 🎯 Conclusion
+
+The Employee Management System provides a centralized solution for managing employee records efficiently.
+
+It combines a modern web interface, RESTful backend services, database management, employee search functionality, and reporting features in one application.
+
+The project demonstrates full-stack web development concepts, including frontend development, backend API integration, database operations, CRUD functionality, and application deployment.
+
+---
+
+## 👨‍💻 Project Information
+
+**Project Name:** Employee Management System
+
+**Category:** Full-Stack Web Development
+
+**Frontend:** React, TypeScript, Tailwind CSS
+
+**Backend:** Node.js, Express
+
+**Database:** SQLite
+
+**Deployment:** Railway
