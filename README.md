@@ -6,6 +6,20 @@ A full-stack **Employee Management System** built using **React 19, TypeScript, 
 This application provides an easy-to-use interface for managing employee records, tracking workforce availability, searching employee details, and generating employee reports.
 
 ---
+## 👨‍💻 Project Information
+
+**Project Name:** Employee Management System
+
+**Category:** Full-Stack Web Development
+
+**Frontend:** React, TypeScript, Tailwind CSS
+
+**Backend:** Node.js, Express
+
+**Database:** SQLite
+
+**Deployment:** Railway
+---
 
 ## 🚀 Live Deployment
 
@@ -438,18 +452,5 @@ It combines a modern web interface, RESTful backend services, database managemen
 
 The project demonstrates full-stack web development concepts, including frontend development, backend API integration, database operations, CRUD functionality, and application deployment.
 
----
 
-## 👨‍💻 Project Information
 
-**Project Name:** Employee Management System
-
-**Category:** Full-Stack Web Development
-
-**Frontend:** React, TypeScript, Tailwind CSS
-
-**Backend:** Node.js, Express
-
-**Database:** SQLite
-
-**Deployment:** Railway
