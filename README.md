@@ -11,7 +11,7 @@ This application provides an easy-to-use interface for managing employee records
 
 [Click here to access Employee Management System](https://employee-management-system-production-dcff56da.up.railway.app/)
 
-**Source Code:** [GitHub Repository](YOUR-GITHUB-REPOSITORY-URL)
+**Source Code:** [GitHub Repository]([YOUR-GITHUB-REPOSITORY-URL](https://github.com/srajanrshetty321-cloud/Employee-Management-System.git))
 
 ---
 
