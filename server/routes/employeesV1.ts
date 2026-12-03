@@ -337,21 +337,51 @@ router.put('/:empNo', (req, res) => {
     const experience = body.experience !== undefined && Number.isFinite(Number(body.experience))
       ? Number(body.experience)
       : computeYearsFromDoj(doj);
+    const allowedStatuses = ['Active', 'Inactive', 'On Leave', 'Probation'];
+    const nextStatus =
+      typeof body.status === 'string' && allowedStatuses.includes(body.status.trim())
+        ? body.status.trim()
+        : existing.status;
 
     db.prepare(
       `UPDATE employees
-       SET full_name = ?, joining_date = ?, gender = ?, salary = ?, experience = ?, updated_at = datetime('now')
+       SET full_name = ?, joining_date = ?, gender = ?, salary = ?, experience = ?, status = ?, updated_at = datetime('now')
        WHERE id = ?`
-    ).run(empName, doj, gender, bsalary, experience, existing.id);
+    ).run(empName, doj, gender, bsalary, experience, nextStatus, existing.id);
 
     const updated = findEmployeeByEmpNo(String(existing.id)) as DbEmployeeRow;
 
-    logActivity('UPDATE', 'Employee', updated.employee_code, updated.full_name, `Updated via /api/v1/employees (DoJ ${updated.joining_date})`);
+    logActivity('UPDATE', 'Employee', updated.employee_code, updated.full_name, `Updated via /api/v1/employees (DoJ ${updated.joining_date}, Status ${updated.status})`);
 
     return res.status(200).json(toEmployeeDTO(updated));
   } catch (err) {
     console.error('v1 update employee error:', err);
     return res.status(500).json({ error: 'Failed to update employee' });
+  }
+});
+
+// PATCH /api/v1/employees/:empNo/status -> 200 OK
+router.patch('/:empNo/status', (req, res) => {
+  try {
+    const existing = findEmployeeByEmpNo(req.params.empNo);
+    if (!existing) {
+      return res.status(404).json({ error: `Employee ${req.params.empNo} not found.` });
+    }
+    const rawStatus = typeof (req.body as Record<string, unknown>)?.status === 'string'
+      ? ((req.body as Record<string, unknown>).status as string).trim()
+      : '';
+    const allowedStatuses = ['Active', 'Inactive', 'On Leave', 'Probation'];
+    if (!allowedStatuses.includes(rawStatus)) {
+      return res.status(400).json({ error: 'Status must be Active, Inactive, On Leave, or Probation.' });
+    }
+
+    db.prepare(`UPDATE employees SET status = ?, updated_at = datetime('now') WHERE id = ?`).run(rawStatus, existing.id);
+    const updated = findEmployeeByEmpNo(String(existing.id)) as DbEmployeeRow;
+    logActivity('UPDATE', 'Employee', updated.employee_code, updated.full_name, `Changed status to ${rawStatus}`);
+    return res.status(200).json(toEmployeeDTO(updated));
+  } catch (err) {
+    console.error('v1 update status error:', err);
+    return res.status(500).json({ error: 'Failed to update employee status' });
   }
 });
 

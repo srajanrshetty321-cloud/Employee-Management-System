@@ -187,16 +187,22 @@ export const api = {
   getEmployeeV1: (empNo: number | string) =>
     request<EmployeeDTO>(`/api/v1/employees/${encodeURIComponent(String(empNo))}`),
 
-  createEmployeeV1: (payload: { empName: string; doj: string; gender: string; bsalary: number; departmentId?: number }) =>
+  createEmployeeV1: (payload: { empName: string; doj: string; gender: string; bsalary: number; departmentId?: number; status?: string }) =>
     request<EmployeeDTO>('/api/v1/employees', {
       method: 'POST',
       body: JSON.stringify(payload),
     }),
 
-  updateEmployeeV1: (empNo: number, payload: { empName: string; doj: string; gender: string; bsalary: number }) =>
+  updateEmployeeV1: (empNo: number, payload: { empName: string; doj: string; gender: string; bsalary: number; status?: string }) =>
     request<EmployeeDTO>(`/api/v1/employees/${empNo}`, {
       method: 'PUT',
       body: JSON.stringify(payload),
+    }),
+
+  updateEmployeeStatusV1: (empNo: number, status: 'Active' | 'Inactive' | 'On Leave' | 'Probation') =>
+    request<EmployeeDTO>(`/api/v1/employees/${empNo}/status`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status }),
     }),
 
   deleteEmployeeV1: (empNo: number) =>
