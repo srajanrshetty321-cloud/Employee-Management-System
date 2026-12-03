@@ -9,7 +9,7 @@ This application provides an easy-to-use interface for managing employee records
 
 ## 🚀 Live Demo
 
-**Live Application:** [Employee Management System](https://YOUR-RAILWAY-DOMAIN)
+**Live Application:** [Employee Management System](employee-management-system-production-dcff56da.up.railway.app)
 
 **Deployment Platform:** Railway
 
